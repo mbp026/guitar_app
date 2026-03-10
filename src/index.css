@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global resets for mobile-first Capacitor layout ── */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --brand: #4B9CF5;
+    --tan:   #D4A844;
+    --surface: #0A0A0A;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #F0F0F0;
+    font-family: 'Inter', system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Components ── */
+@layer components {
+
+  /* Tab notation canvas */
+  .tab-display {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 0.82rem;
+    line-height: 1.85;
+    white-space: pre;
+    letter-spacing: 0.01em;
+  }
+
+  @media (min-width: 768px) {
+    .tab-display {
+      font-size: 0.92rem;
+    }
+  }
+
+  /* Pulse animation for recording indicator */
+  .recording-pulse {
+    animation: pulse-blue 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-blue {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(75, 156, 245, 0.7); }
+    50% { opacity: 0.75; box-shadow: 0 0 0 10px rgba(75, 156, 245, 0); }
+  }
+
+  /* Waveform bars animation */
+  .waveform-bar {
+    animation: waveform 0.8s ease-in-out infinite alternate;
+    transform-origin: bottom;
+  }
+
+  @keyframes waveform {
+    from { transform: scaleY(0.15); }
+    to { transform: scaleY(1); }
+  }
+
+  /* Bottom nav safe area */
+  .bottom-nav {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+
+  /* Card glass effect */
+  .glass-card {
+    background: rgba(28, 28, 28, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(44, 44, 44, 0.9);
+  }
+
+  /* Scrollable content area above bottom nav */
+  .page-scroll {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .page-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Section label style */
+  .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #787878;
+  }
+}

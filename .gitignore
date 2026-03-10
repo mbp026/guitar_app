@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+www/
+dist/
+
+# Environment variables (never commit these)
+.env
+.env.local
+.env.*.local
+
+# Capacitor
+ios/
+android/
+
+# Editor
+.DS_Store
+*.local
