@@ -6,7 +6,6 @@
  * Calls onRecordingComplete when the user stops.
  */
 
-import { useEffect, useRef } from 'react'
 import { useAudioRecorder } from '../../hooks/useAudioRecorder'
 import type { AudioBlob } from '../../types'
 
